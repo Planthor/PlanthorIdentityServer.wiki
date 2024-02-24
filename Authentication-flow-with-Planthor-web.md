@@ -14,3 +14,28 @@ sequenceDiagram
     Frontend (Client)->>Planthor Resource Server: Access protected resource with Access token
     Planthor Resource Server-->>Frontend (Client): Protected resource
 ```
+
+## Description
+
+### Initiate login
+
+- We have button Login so user can perform log in.
+
+### Planthor Identity Server
+
+- Must have IDP Client:
+
+```csharp
+new Client
+{
+    ClientId = "planthor-web",
+    ClientName = "Planthor Web Client",
+    ClientSecrets = <Sha256 encrypted value>,
+    AllowedGrantTypes = GrantTypes.Code,
+    RequirePkce = true
+    RedirectUris = { "https://localhost:5001/signin-oidc" },
+    PostLogoutRedirectUris = { "https://localhost:5001/signout-callback-oidc" 
+    AllowOfflineAccess = true,
+    AllowedScopes = { "openid", "profile" }
+}
+```
