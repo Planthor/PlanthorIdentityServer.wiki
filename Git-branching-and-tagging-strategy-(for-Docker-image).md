@@ -21,3 +21,9 @@ gitGraph
     commit
     commit id: "HEAD" tag: "latest" type: HIGHLIGHT
 ```
+
+Ideally:
+- `major` = yearly
+- `minor` = quarterly
+- `patch` = monthly
+- `main` = latest
